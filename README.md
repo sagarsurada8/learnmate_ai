@@ -82,3 +82,16 @@ syntax with:
 ```powershell
 python -m compileall app
 ```
+
+## Deploy the frontend to Netlify
+
+The root `netlify.toml` configures Netlify to build the Next.js app from `frontend\`.
+To deploy, sign in to Netlify, choose **Add new site → Import an existing project**,
+connect GitHub, and select `sagarsurada8/learnmate_ai`. Netlify will use the
+repository build configuration. The deploy publishes the frontend only; AI chat,
+uploads, question generation, and progress require a separately hosted FastAPI
+backend.
+
+When a public HTTPS backend is available, add `NEXT_PUBLIC_API_URL` to the Netlify
+site's environment variables and redeploy. Without it, the production frontend
+does not send API requests to a visitor's local `localhost`.
